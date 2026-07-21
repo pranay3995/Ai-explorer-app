@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tools Explorer — Let's Explore Through AI</title>
+  <meta name="description" content="Discover the best free and paid AI tools for app making, editing, writing, design and more. Sorted by rating with step-by-step guides." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ===== SCREEN 1: HOME ===== -->
+  <div id="screen-home" class="screen active">
+    <div class="home-content">
+      <div class="home-badge">✨ The Ultimate AI Discovery Platform</div>
+      <h1 class="home-title">
+        Discover the Future<br/>
+        <span class="gradient-text">Powered by AI</span>
+      </h1>
+      <p class="home-subtitle">Explore 100+ AI tools curated across every creative domain — ranked by real users, with step-by-step guides.</p>
+
+      <button class="explore-btn" id="explore-btn" onclick="goToFreeOrPaid()">
+        <div class="explore-btn-inner">
+          <div class="explore-icon-ring ring-3"></div>
+          <div class="explore-icon-ring ring-2"></div>
+          <div class="explore-icon-ring ring-1"></div>
+          <div class="explore-icon-core">
+            <span class="explore-icon-emoji">🚀</span>
+          </div>
+        </div>
+        <span class="explore-btn-label">Let's Explore Through AI</span>
+      </button>
+
+      <div class="floating-tags">
+        <span class="tag">🎨 Image Generation</span>
+        <span class="tag">💻 App Making</span>
+        <span class="tag">✍️ Writing</span>
+        <span class="tag">🎵 Music</span>
+        <span class="tag">🤖 Chatbots</span>
+        <span class="tag">📊 Analytics</span>
+        <span class="tag">🎬 Video</span>
+        <span class="tag">🎙️ Voice</span>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat"><span class="stat-num">100+</span><span class="stat-label">AI Tools</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">10</span><span class="stat-label">Categories</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">Free &amp; Paid</span><span class="stat-label">Options</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 2: FREE OR PAID ===== -->
+  <div id="screen-freepaid" class="screen">
+    <div class="screen-inner">
+      <button class="back-btn" onclick="goBack('screen-home')">← Back</button>
+      <div class="section-badge">Choose Your Plan</div>
+      <h2 class="section-title">What's Your <span class="gradient-text">Budget?</span></h2>
+      <p class="section-sub">We have amazing AI tools in both free and paid tiers. Pick what suits you.</p>
+
+      <div class="plan-cards">
+        <div class="plan-card free-card" onclick="selectPlan('free')" id="card-free">
+          <div class="plan-glow"></div>
+          <div class="plan-icon">🆓</div>
+          <h3 class="plan-name">Free Tools</h3>
+          <p class="plan-desc">Powerful AI tools available at zero cost. Perfect for beginners and hobbyists exploring the AI landscape.</p>
+          <ul class="plan-features">
+            <li>✓ No credit card required</li>
+            <li>✓ Instant access</li>
+            <li>✓ Community support</li>
+            <li>✓ Basic feature sets</li>
+          </ul>
+          <div class="plan-cta">Explore Free Tools <span>→</span></div>
+        </div>
+
+        <div class="plan-card paid-card" onclick="selectPlan('paid')" id="card-paid">
+          <div class="plan-glow"></div>
+          <div class="plan-icon">💎</div>
+          <h3 class="plan-name">Paid Tools</h3>
+          <p class="plan-desc">Premium AI tools with advanced features, higher limits, and professional capabilities for serious creators.</p>
+          <ul class="plan-features">
+            <li>✓ Advanced features</li>
+            <li>✓ Priority processing</li>
+            <li>✓ Commercial usage</li>
+            <li>✓ Professional support</li>
+          </ul>
+          <div class="plan-cta">Explore Paid Tools <span>→</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 3: CATEGORY PICKER ===== -->
+  <div id="screen-category" class="screen">
+    <div class="screen-inner">
+      <button class="back-btn" onclick="goBack('screen-freepaid')">← Back</button>
+      <div class="section-badge" id="plan-badge">Free Tools</div>
+      <h2 class="section-title">What Are You <span class="gradient-text">Looking For?</span></h2>
+      <p class="section-sub">Select a category to discover the best AI tools tailored for your needs.</p>
+
+      <div class="search-bar-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="category-search" class="search-bar" placeholder="Search categories..." oninput="filterCategories(this.value)" />
+      </div>
+
+      <div class="category-grid" id="category-grid">
+        <!-- Categories injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 4: TOOLS LIST ===== -->
+  <div id="screen-tools" class="screen">
+    <div class="screen-inner tools-screen-inner">
+      <div class="tools-header">
+        <button class="back-btn" onclick="goBack('screen-category')">← Back</button>
+        <div>
+          <div class="section-badge" id="tools-badge">Free • App Making</div>
+          <h2 class="section-title tools-title">Top <span class="gradient-text" id="tools-heading">AI Tools</span></h2>
+        </div>
+        <div class="tools-sort">
+          <span>Sort:</span>
+          <select id="sort-select" onchange="sortTools(this.value)">
+            <option value="rating">Top Rated</option>
+            <option value="name">A–Z</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tools-search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="tool-search" class="search-bar" placeholder="Search tools..." oninput="filterTools(this.value)" />
+      </div>
+
+      <div class="tools-grid" id="tools-grid">
+        <!-- Tool cards injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GUIDE MODAL ===== -->
+  <div id="guide-modal" class="modal-overlay" onclick="closeGuide(event)">
+    <div class="modal-box" id="guide-box">
+      <button class="modal-close" onclick="closeGuideBtn()">✕</button>
+      <div id="guide-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
